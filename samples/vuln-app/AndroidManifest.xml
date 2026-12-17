@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic sample app. No real target. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.vaultpay">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+    <permission android:name="com.example.vaultpay.OPEN" android:protectionLevel="normal" />
+    <application android:label="VaultPay">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".RouterActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="vaultpay" android:host="open" android:pathPrefix="/reset" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".WebActivity" android:exported="true"
+            android:permission="com.example.vaultpay.OPEN">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="*.vaultpay.example" android:pathPrefix="/pay" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".AdminActivity" android:exported="false" />
+        <activity android:name=".TransferActivity" android:exported="false" />
+        <service android:name=".SyncService" android:exported="true" />
+        <receiver android:name=".BootReceiver" android:exported="false" />
+        <provider android:name=".DataProvider" android:exported="true"
+            android:authorities="com.example.vaultpay.data"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

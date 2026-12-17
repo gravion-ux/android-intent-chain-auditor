@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic hardened sample: verified App Link, private internals. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.safeapp">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    <permission android:name="com.example.safeapp.INTERNAL" android:protectionLevel="signature" />
+    <application android:label="SafeApp">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".LinkActivity" android:exported="true">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="safe.example" android:pathPrefix="/home" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".SettingsActivity" android:exported="false" />
+        <provider android:name=".PrivateProvider" android:exported="false"
+            android:authorities="com.example.safeapp.private" />
+    </application>
+</manifest>

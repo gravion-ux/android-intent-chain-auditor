@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "android-intent-chain-auditor"
+version = "1.0.0"
+description = "Android intent-redirection chain and deep-link collision auditor (offline, stdlib only)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Priyanshu Kumar Thakur" }]
+keywords = ["android", "security", "intent-redirection", "deep-link", "webview", "static-analysis"]
+
+[project.scripts]
+intentchain = "intentchain.cli:main"
+
+[tool.setuptools]
+packages = ["intentchain"]

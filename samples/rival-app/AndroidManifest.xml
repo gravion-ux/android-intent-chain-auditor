@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic second app claiming the same custom scheme: collision demo. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.rivalpay">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+    <application android:label="RivalPay">
+        <activity android:name=".CatchActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="vaultpay" android:host="open" android:pathPrefix="/reset" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
