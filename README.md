@@ -1,5 +1,7 @@
 # android-intent-chain-auditor
 
+**Android intent-redirection and deep-link hijacking audit — trace exported components to private-component sinks and find cross-app deep-link collisions.**
+
 **Android intent-redirection chain & deep-link collision auditor** — offline,
 pure-Python (stdlib only), no device, no Java, no network.
 
@@ -129,6 +131,14 @@ python3 -m unittest discover -s tests -v   # 28 tests
 Static analysis of files you already hold, for authorized security research,
 app hardening and bug-bounty work within program scope. It never touches a
 device or a live target.
+
+## Who is this for
+
+Mobile pentesters and Android appsec engineers who need scored, evidence-backed intent attack chains instead of a flat exported-components list.
+
+**Keywords:** Android intent redirection, deep-link hijacking, exported components, Android app security, mobile pentesting, OWASP MASVS, intent injection, app link verification.
+
+Built by Priyanshu Kumar Thakur — https://gravion-ux.github.io/portfolio/
 
 ## License
 
